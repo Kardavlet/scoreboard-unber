@@ -34,9 +34,7 @@ input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;fon
 footer{text-align:center;color:#8793a0;font-size:12px;padding:25px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.scoreline{gap:4px}.score{font-size:36px}.team strong{font-size:14px}.card{padding:14px}.bteam{padding:8px}.bcenter{min-width:75px;padding:6px}}
 /* OBS overlay mode */
-body.overlay-mode{background:transparent!important;overflow:hidden}body.overlay-mode header,body.overlay-mode nav,body.overlay-mode footer{display:none}
-body.overlay-mode main{display:block!important;max-width:none;margin:0;padding:0}
-body.overlay-mode main>.page:not(#overlayPage){display:none!important}
+body.overlay-mode{background:transparent!important;overflow:hidden}body.overlay-mode header,body.overlay-mode nav,body.overlay-mode main,body.overlay-mode footer{display:none}
 body.overlay-mode #overlayPage{display:block!important;position:fixed;left:2%;right:2%;bottom:4%;padding:0;background:transparent}
 body.overlay-mode .overlay-wrap{background:transparent;padding:0;border-radius:0}
 body.overlay-mode .broadcast{max-width:100%;box-shadow:0 4px 20px #0005}
@@ -59,7 +57,8 @@ body.overlay-mode .broadcast{max-width:100%;box-shadow:0 4px 20px #0005}
 </section>
 <section id="operator" class="page">
 <h1>Управление матчем</h1><p class="sub">Изменения сразу отображаются в табло в этой вкладке.</p>
-<div class="card"><div class="grid"><div><label>Хозяева</label><input id="homeName" value="УНБЕР — 10А" oninput="update()"></div><div><label>Гости</label><input id="awayName" value="УНБЕР — 10Б" oninput="update()"></div></div>
+<div class="card" id="authCard"><h2>Доступ оператора</h2><p class="note" id="authStatus">Войди в аккаунт администратора, чтобы управлять матчем.</p><div class="grid"><div><label>Электронная почта</label><input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com"></div><div><label>Пароль</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Пароль аккаунта"></div></div><div class="controls"><button class="primary" id="loginBtn">Войти</button><button id="logoutBtn" style="display:none">Выйти</button></div></div>
+<div id="operatorControls"><div class="card"><div class="grid"><div><label>Хозяева</label><input id="homeName" value="УНБЕР — 10А" oninput="update()"></div><div><label>Гости</label><input id="awayName" value="УНБЕР — 10Б" oninput="update()"></div></div>
 <div style="height:16px"></div><div class="scoreline"><div class="team"><strong id="opHome">УНБЕР — 10А</strong><div class="score" id="opHS">22</div><div class="controls" style="justify-content:center"><button class="primary" onclick="add('home',1)">+1</button><button class="primary" onclick="add('home',2)">+2</button><button class="primary" onclick="add('home',3)">+3</button><button onclick="add('home',-1)">−1</button></div></div>
 <div class="clock"><strong id="opClock">01:51</strong><small id="opPeriod">1 ЧЕТВЕРТЬ</small></div>
 <div class="team"><strong id="opAway">УНБЕР — 10Б</strong><div class="score" id="opAS">15</div><div class="controls" style="justify-content:center"><button class="primary" onclick="add('away',1)">+1</button><button class="primary" onclick="add('away',2)">+2</button><button class="primary" onclick="add('away',3)">+3</button><button onclick="add('away',-1)">−1</button></div></div></div>
@@ -67,31 +66,55 @@ body.overlay-mode .broadcast{max-width:100%;box-shadow:0 4px 20px #0005}
 <div class="grid"><div class="card"><h2>Игровое время</h2><div class="grid"><div><label>Минуты</label><input id="minutes" type="number" min="0" max="99" value="1"></div><div><label>Секунды</label><input id="seconds" type="number" min="0" max="59" value="51"></div></div><div class="controls"><button class="primary" id="timerBtn" onclick="toggleTimer()">▶ Старт</button><button onclick="setClock(600)">10:00</button><button onclick="setClock(0)">00:00</button></div><p class="note">Таймер работает, пока открыта панель управления.</p></div>
 <div class="card"><h2>Период и показатели</h2><label>Четверть</label><div class="controls"><button onclick="period(-1)">−</button><button class="dark" id="periodValue">1</button><button onclick="period(1)">+</button></div><div class="grid" style="margin-top:14px"><div><label>Фолы хозяев</label><input id="fHome" type="number" min="0" value="4" onchange="update()"></div><div><label>Фолы гостей</label><input id="fAway" type="number" min="0" value="1" onchange="update()"></div><div><label>Тайм-ауты хозяев</label><input id="tHome" type="number" min="0" value="0" onchange="update()"></div><div><label>Тайм-ауты гостей</label><input id="tAway" type="number" min="0" value="1" onchange="update()"></div></div></div></div>
 <div class="controls"><button class="danger" onclick="resetMatch()">Сбросить матч</button><button onclick="showPage('overlayPage')">Посмотреть табло</button></div>
-</section>
+</div></section>
 <section id="overlayPage" class="page"><h1>Табло для трансляции</h1><p class="sub">Предпросмотр графики. Для OBS используй адрес страницы с параметром ?overlay=1.</p><div class="overlay-wrap"><div class="broadcast"><div class="bteam"><span class="bname" id="ovHome">УНБЕР — 10А</span><span class="bscore" id="ovHS">22</span></div><div class="bcenter"><div class="bclock" id="ovClock">01:51</div><div class="bperiod" id="ovPeriod">1 ЧЕТВЕРТЬ</div></div><div class="bteam right"><span class="bname" id="ovAway">УНБЕР — 10Б</span><span class="bscore" id="ovAS">15</span></div></div><div class="bbottom"><span id="ovFHome">ФОЛЫ 4 · ТАЙМ-АУТЫ 0</span><span>БЛ 2026</span><span id="ovFAway">ФОЛЫ 1 · ТАЙМ-АУТЫ 1</span></div></div></section>
 <section id="tournament" class="page"><h1>Турнир «Унбер»</h1><p class="sub">Демонстрационная структура. Редактирование команд и результатов добавим следующим этапом.</p><div class="card"><h2>Турнирная таблица · группа А</h2><table class="table"><thead><tr><th>Команда</th><th>И</th><th>В</th><th>П</th><th>О</th></tr></thead><tbody><tr><td>УНБЕР — 10А</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>УНБЕР — 10Б</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div class="card"><h2>Расписание</h2><p class="note">Здесь появятся матчи, время начала, площадка и итоговые результаты.</p></div></section>
 </main><footer>Scoreboard · Унбер · прототип 0.1</footer>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC4QGlxUx3CeeOEuT1V4IocH3NvX3tellM",
+  authDomain: "scoreboard-unber.firebaseapp.com",
+  databaseURL: "https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "scoreboard-unber",
+  storageBucket: "scoreboard-unber.firebasestorage.app",
+  messagingSenderId: "866021006077",
+  appId: "1:866021006077:web:1e413859aaf82c02867c94",
+  measurementId: "G-TSQYPY91F2"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app), matchRef=ref(db,'scoreboard');
 const state={home:'УНБЕР — 10А',away:'УНБЕР — 10Б',hs:22,as:15,period:1,seconds:111,fh:4,fa:1,th:0,ta:1,running:false};
-let tick=null;
+let tick=null, isAdmin=false, applyingRemote=false, saveTimer=null;
 function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function update(){
- state.home=document.getElementById('homeName')?.value||state.home;state.away=document.getElementById('awayName')?.value||state.away;
- state.fh=+document.getElementById('fHome')?.value||0;state.fa=+document.getElementById('fAway')?.value||0;state.th=+document.getElementById('tHome')?.value||0;state.ta=+document.getElementById('tAway')?.value||0;
+function render(){
  const ids={dashHome:state.home,dashAway:state.away,opHome:state.home,opAway:state.away,ovHome:state.home,ovAway:state.away,dashHS:state.hs,opHS:state.hs,ovHS:state.hs,dashAS:state.as,opAS:state.as,ovAS:state.as,dashClock:fmt(state.seconds),opClock:fmt(state.seconds),ovClock:fmt(state.seconds),dashPeriod:state.period+' ЧЕТВЕРТЬ',opPeriod:state.period+' ЧЕТВЕРТЬ',ovPeriod:state.period+' ЧЕТВЕРТЬ',periodValue:state.period,ovFHome:`ФОЛЫ ${state.fh} · ТАЙМ-АУТЫ ${state.th}`,ovFAway:`ФОЛЫ ${state.fa} · ТАЙМ-АУТЫ ${state.ta}`};
  Object.entries(ids).forEach(([id,v])=>{let e=document.getElementById(id);if(e)e.textContent=v});
- let m=document.getElementById('minutes'),s=document.getElementById('seconds');if(m)m.value=Math.floor(state.seconds/60);if(s)s.value=state.seconds%60;
+ for(const [id,v] of Object.entries({homeName:state.home,awayName:state.away,fHome:state.fh,fAway:state.fa,tHome:state.th,tAway:state.ta})){const e=document.getElementById(id);if(e && document.activeElement!==e)e.value=v}
+ const m=document.getElementById('minutes'),s=document.getElementById('seconds');if(m&&document.activeElement!==m)m.value=Math.floor(state.seconds/60);if(s&&document.activeElement!==s)s.value=state.seconds%60;
+ const tb=document.getElementById('timerBtn');if(tb)tb.textContent=state.running?'Ⅱ Пауза':'▶ Старт';
 }
-function add(side,n){let k=side==='home'?'hs':'as';state[k]=Math.max(0,state[k]+n);update()}
-function setClock(n){state.seconds=n;update()}
-function period(n){state.period=Math.max(1,Math.min(4,state.period+n));update()}
-function toggleTimer(){state.running=!state.running;document.getElementById('timerBtn').textContent=state.running?'Ⅱ Пауза':'▶ Старт';if(state.running){tick=setInterval(()=>{if(state.seconds>0){state.seconds--;update()}else{state.running=false;clearInterval(tick);document.getElementById('timerBtn').textContent='▶ Старт'}},1000)}else clearInterval(tick)}
-function resetMatch(){if(!confirm('Сбросить счёт и время?'))return;state.hs=0;state.as=0;state.seconds=600;state.period=1;state.running=false;clearInterval(tick);document.getElementById('timerBtn').textContent='▶ Старт';update()}
+function persist(){if(!isAdmin||applyingRemote)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>set(matchRef,{...state}).catch(e=>{document.getElementById('authStatus').textContent='Ошибка сохранения: '+e.message}),120)}
+function update(){state.home=document.getElementById('homeName')?.value||state.home;state.away=document.getElementById('awayName')?.value||state.away;state.fh=+document.getElementById('fHome')?.value||0;state.fa=+document.getElementById('fAway')?.value||0;state.th=+document.getElementById('tHome')?.value||0;state.ta=+document.getElementById('tAway')?.value||0;render();persist()}
+function add(side,n){let k=side==='home'?'hs':'as';state[k]=Math.max(0,state[k]+n);render();persist()}
+function setClock(n){state.seconds=n;render();persist()}
+function period(n){state.period=Math.max(1,Math.min(4,state.period+n));render();persist()}
+function toggleTimer(){state.running=!state.running;if(state.running){tick=setInterval(()=>{if(state.seconds>0){state.seconds--;render();persist()}else{state.running=false;clearInterval(tick);render();persist()}},1000)}else{clearInterval(tick);render();persist()}}
+function resetMatch(){if(!confirm('Сбросить счёт и время?'))return;state.hs=0;state.as=0;state.seconds=600;state.period=1;state.running=false;clearInterval(tick);render();persist()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===id))}
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
 function copyOverlay(){let u=location.href.split('?')[0]+'?overlay=1';navigator.clipboard?.writeText(u);alert('Адрес табло: '+u)}
+function setOperatorAccess(user){isAdmin=!!user;document.getElementById('authStatus').textContent=user?'Вход выполнен. Управление доступно.':'Войди в аккаунт администратора, чтобы управлять матчем.';document.getElementById('loginBtn').style.display=user?'none':'inline-block';document.getElementById('logoutBtn').style.display=user?'inline-block':'none';document.querySelectorAll('#operatorControls input,#operatorControls button').forEach(e=>e.disabled=!user)}
+Object.assign(window,{update,add,setClock,period,toggleTimer,resetMatch,showPage,copyOverlay});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
+document.getElementById('loginBtn').addEventListener('click',async()=>{const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;if(!email||!password){document.getElementById('authStatus').textContent='Введи электронную почту и пароль.';return}try{await signInWithEmailAndPassword(auth,email,password)}catch(e){document.getElementById('authStatus').textContent='Не удалось войти: '+e.message}});
+document.getElementById('logoutBtn').addEventListener('click',()=>signOut(auth));
+onAuthStateChanged(auth,user=>setOperatorAccess(user));
+onValue(matchRef,snap=>{const data=snap.val();if(!data)return;applyingRemote=true;Object.assign(state,data);if(!isAdmin){state.running=false;clearInterval(tick)}render();applyingRemote=false});
 const params=new URLSearchParams(location.search);if(params.get('overlay')==='1'){document.body.classList.add('overlay-mode');document.getElementById('overlayPage').classList.add('active')}
-update();
-document.getElementById('minutes').addEventListener('change',()=>{state.seconds=Math.max(0,(+document.getElementById('minutes').value||0)*60+(+document.getElementById('seconds').value||0));update()});
-document.getElementById('seconds').addEventListener('change',()=>{state.seconds=Math.max(0,(+document.getElementById('minutes').value||0)*60+Math.min(59,(+document.getElementById('seconds').value||0)));update()});
+document.getElementById('minutes').addEventListener('change',()=>{state.seconds=Math.max(0,(+document.getElementById('minutes').value||0)*60+(+document.getElementById('seconds').value||0));render();persist()});
+document.getElementById('seconds').addEventListener('change',()=>{state.seconds=Math.max(0,(+document.getElementById('minutes').value||0)*60+Math.min(59,(+document.getElementById('seconds').value||0)));render();persist()});
+document.getElementById('homeName').addEventListener('input',update);document.getElementById('awayName').addEventListener('input',update);
+render();setOperatorAccess(null);
 </script></body></html>
