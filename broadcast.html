@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoreboard Unber — Broadcast</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --home: #1e9bd7;
+  --away: #e34b4b;
+}
+
+.stage {
+  position: fixed;
+  left: 2%;
+  right: 2%;
+  bottom: 5%;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+}
+
+.broadcast {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 100px;
+  border: 3px solid #d5e0e9;
+  border-radius: 20px;
+  overflow: visible;
+  background: white;
+  box-shadow: 0 5px 24px #0004;
+}
+
+.team {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: #fff;
+  color: #17212b;
+}
+
+.team.right {
+  flex-direction: row-reverse;
+}
+
+.name {
+  font-size: clamp(14px, 2vw, 23px);
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.score {
+  min-width: 75px;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: var(--team-color);
+  color: white;
+  text-align: center;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+
+.team.home {
+  --team-color: var(--home);
+  border-left: 8px solid var(--home);
+  border-radius: 16px 0 0 16px;
+}
+
+.team.away {
+  --team-color: var(--away);
+  border-right: 8px solid var(--away);
+  border-radius: 0 16px 16px 0;
+}
+
+.center {
+  min-width: 190px;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f3f7fa;
+  border-left: 2px solid #dce5ed;
+  border-right: 2px solid #dce5ed;
+}
+
+.clock {
+  color: #14283b;
+  font-size: clamp(25px, 3.5vw, 39px);
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+
+.period {
+  margin-top: 3px;
+  padding: 4px 13px;
+  border-radius: 20px;
+  background: #1e9bd7;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.points-popup {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  transform: translateX(-50%);
+  min-width: 76px;
+  padding: 9px 13px;
+  border-radius: 13px;
+  background: var(--team-color);
+  color: white;
+  font-size: 31px;
+  font-weight: 950;
+  text-align: center;
+  box-shadow: 0 5px 18px #0003;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.points-popup.show {
+  animation: pointsUp 500ms ease-out forwards;
+}
+
+@keyframes pointsUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 15px) scale(.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.12);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -19px) scale(.96);
+  }
+}
+
+@media(max-width:600px) {
+  .broadcast {
+    min-height: 70px;
+  }
+  .team {
+    padding: 7px;
+    gap: 5px;
+  }
+  .score {
+    min-width: 43px;
+    padding: 4px;
+    font-size: 25px;
+  }
+  .center {
+    min-width: 100px;
+    padding: 6px;
+  }
+  .name {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stage">
+  <div class="broadcast">
+
+    <div class="team home">
+      <span class="name" id="homeName">УНБЕР — 10А</span>
+      <div class="score-wrap">
+        <div class="score" id="homeScore">22</div>
+        <div class="points-popup" id="homePopup">+2</div>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="clock" id="clock">01:51</div>
+      <div class="period" id="period">1 ЧЕТВЕРТЬ</div>
+    </div>
+
+    <div class="team away right">
+      <span class="name" id="awayName">УНБЕР — 10Б</span>
+      <div class="score-wrap">
+        <div class="score" id="awayScore">15</div>
+        <div class="points-popup" id="awayPopup">+2</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import { getDatabase, ref, onValue }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC4QGlxUx3CeeOEuT1V4IocH3NvX3tellM",
+  authDomain: "scoreboard-unber.firebaseapp.com",
+  databaseURL: "https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "scoreboard-unber",
+  storageBucket: "scoreboard-unber.firebasestorage.app",
+  messagingSenderId: "866021006077",
+  appId: "1:866021006077:web:1e413859aaf82c02867c94",
+  measurementId: "G-TSQYPY91F2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const matchRef = ref(db, "scoreboard");
+
+let previous = null;
+let popupTimers = {};
+
+function fmt(seconds) {
+  seconds = Math.max(0, Number(seconds) || 0);
+  return String(Math.floor(seconds / 60)).padStart(2, "0")
+    + ":" +
+    String(seconds % 60).padStart(2, "0");
+}
+
+function showPoints(side, points) {
+  if (points !== 2 && points !== 3) return;
+
+  const popup = document.getElementById(side + "Popup");
+  popup.textContent = "+" + points;
+
+  popup.classList.remove("show");
+  void popup.offsetWidth;
+  popup.classList.add("show");
+
+  clearTimeout(popupTimers[side]);
+  popupTimers[side] = setTimeout(() => {
+    popup.classList.remove("show");
+  }, 520);
+}
+
+function safeColor(value, fallback) {
+  return /^#[0-9a-f]{6}$/i.test(value || "")
+    ? value
+    : fallback;
+}
+
+onValue(matchRef, snapshot => {
+  const data = snapshot.val();
+  if (!data) return;
+
+  const hs = Number(data.hs) || 0;
+  const as = Number(data.as) || 0;
+
+  if (previous) {
+    const homeDiff = hs - previous.hs;
+    const awayDiff = as - previous.as;
+
+    if (homeDiff > 0) showPoints("home", homeDiff);
+    if (awayDiff > 0) showPoints("away", awayDiff);
+  }
+
+  previous = { hs, as };
+
+  document.getElementById("homeName").textContent =
+    data.home || "КОМАНДА 1";
+
+  document.getElementById("awayName").textContent =
+    data.away || "КОМАНДА 2";
+
+  document.getElementById("homeScore").textContent = hs;
+  document.getElementById("awayScore").textContent = as;
+
+  document.getElementById("clock").textContent =
+    fmt(data.seconds);
+
+  document.getElementById("period").textContent =
+    (data.period || 1) + " ЧЕТВЕРТЬ";
+
+  document.documentElement.style.setProperty(
+    "--home",
+    safeColor(data.homeColor, "#1e9bd7")
+  );
+
+  document.documentElement.style.setProperty(
+    "--away",
+    safeColor(data.awayColor, "#e34b4b")
+  );
+});
+</script>
+
+</body>
+</html>
