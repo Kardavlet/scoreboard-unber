@@ -1,612 +1,710 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scoreboard — Унбер</title>
+<title>UNBER BROADCAST 1.1</title>
 <style>
-:root{--blue:#1e9bd7;--ink:#17212b;--muted:#6b7785;--line:#dce2e8;--bg:#f3f6f9}
+:root{
+  --blue:#1e9bd7;--red:#e34b4b;--navy:#17212b;
+  --bg:#f3f6f9;--line:#dce2e8;--muted:#6b7785;
+}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:#121a22;color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:900;letter-spacing:1.5px}
-.brand span{color:var(--blue)}
-header small{color:#aab7c4}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;background:white;border-bottom:1px solid var(--line)}
-button,.tab{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:#e8eef3;color:var(--ink)}
-button.primary,.tab.active{background:var(--blue);color:white}
-button.dark{background:#202b36;color:white}
-button.danger{background:#fce8e8;color:#a52a2a}
-main{max-width:1100px;margin:22px auto;padding:0 16px}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:26px;margin:0 0 6px}
-h2{font-size:18px;margin:0 0 14px}
-.sub{color:var(--muted);margin:0 0 20px}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #17212b08}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
-input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.controls button{min-width:52px}
-.scoreline{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.team{text-align:center}
-.team strong{display:block;font-size:18px}
-.score{font-size:46px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.clock{text-align:center;background:#f0f3f6;border-radius:10px;padding:10px 18px}
-.clock strong{font-size:28px;font-variant-numeric:tabular-nums}
-.clock small{display:block;font-weight:800;color:var(--muted)}
-.statrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.table{width:100%;border-collapse:collapse}
-.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
-.table th{font-size:12px;color:var(--muted);text-transform:uppercase}
-.note{font-size:13px;color:var(--muted)}
-.pill{display:inline-block;background:#e7f5fc;color:#0876aa;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
-.overlay-wrap{background:#15191f;padding:28px;border-radius:12px;overflow:hidden}
-.broadcast{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;max-width:900px;margin:auto;box-shadow:0 8px 25px #0005}
-.bteam{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f2f3f4;color:#141a20;gap:10px}
-.bteam.right{background:#252b33;color:white;flex-direction:row-reverse}
-.bname{font-size:clamp(11px,2vw,17px);font-weight:900;letter-spacing:.4px}
-.bscore{font-size:clamp(25px,4vw,40px);font-weight:950}
-.bcenter{background:#fff;color:#131920;text-align:center;padding:8px 14px;min-width:100px;display:flex;flex-direction:column;justify-content:center}
-.bclock{font-size:clamp(18px,3vw,27px);font-weight:950;font-variant-numeric:tabular-nums}
-.bperiod{font-size:10px;font-weight:900;text-transform:uppercase;color:#66717d}
-.bbottom{max-width:900px;margin:auto;background:var(--blue);color:white;padding:6px 12px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.3px}
-footer{text-align:center;color:#8793a0;font-size:12px;padding:25px}
+body{margin:0;background:var(--bg);color:var(--navy);
+font:15px Arial,sans-serif}
+button,input,select{font:inherit}
+button{border:0;border-radius:9px;padding:11px 15px;
+background:var(--navy);color:white;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.blue{background:var(--blue)}
+button.red{background:var(--red)}
+button.light{background:#e8eef3;color:var(--navy)}
+button.green{background:#16865b}
+input,select{padding:11px;border:1px solid var(--line);
+border-radius:8px;background:white;color:var(--navy);width:100%}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;
+gap:15px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+h2{font-size:18px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 10px}
+.card{background:white;border:1px solid var(--line);
+border-radius:14px;padding:18px;margin-bottom:15px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team{border:1px solid var(--line);border-radius:12px;padding:14px}
+.team h3{display:flex;justify-content:space-between;align-items:center}
+.score{font-size:34px;font-weight:800}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.controls button{padding:13px 5px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button.active{background:var(--blue)}
+.panel{display:none}.panel.active{display:block}
+.stat-table{width:100%;border-collapse:collapse}
+.stat-table td,.stat-table th{padding:9px 7px;border-bottom:1px solid var(--line);
+text-align:left;font-size:14px}
+.stat-table th{color:var(--muted);font-weight:600}
+.stat-table td:last-child,.stat-table th:last-child{text-align:right}
+.player-select{display:grid;grid-template-columns:1fr auto;gap:8px}
+.timer{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.notice{padding:12px;border-radius:9px;background:#edf6fb;margin:10px 0}
+.hidden{display:none!important}
+.auth{max-width:400px;margin:60px auto}
+.auth input{margin-bottom:10px}
+.badge{font-size:12px;padding:5px 8px;border-radius:20px;
+background:#edf1f5;color:var(--navy)}
+.match-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.match-option{background:#f1f5f8;color:var(--navy);text-align:left;
+border:1px solid var(--line)}
+.match-option.selected{border:2px solid var(--blue)}
+#overlay{display:none}
+body.overlay-mode{background:transparent;overflow:hidden}
+body.overlay-mode #app{display:none}
+body.overlay-mode #overlay{display:flex;position:fixed;inset:0;
+align-items:flex-end;justify-content:center;padding:0 3.5% 5%;
+pointer-events:none}
+.broadcast{width:min(1100px,100%);position:relative;
+color:white;text-shadow:0 2px 5px #0009;
+filter:drop-shadow(0 3px 8px #0006)}
+.scorer{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+margin-bottom:12px;background:#142334ed;border:1px solid #ffffff55;
+border-radius:10px;padding:10px 22px;text-align:center;
+min-width:260px;opacity:0;transition:opacity .25s}
+.scorer.show{opacity:1}
+.scorer strong{display:block;font-size:19px}
+.scorer small{font-size:12px;color:#dce8f1}
+.scorebar{display:grid;grid-template-columns:1fr 190px 1fr;
+align-items:stretch;border:2px solid white;border-radius:13px;
+overflow:hidden;background:#142334}
+.b-team{display:flex;align-items:center;justify-content:space-between;
+gap:12px;padding:12px 20px;min-width:0}
+.b-team.home{background:linear-gradient(110deg,#1475a8,var(--blue))}
+.b-team.away{background:linear-gradient(110deg,#bd3939,var(--red))}
+.b-name{font-size:clamp(15px,2vw,22px);font-weight:800;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-score{font-size:clamp(38px,5vw,58px);font-weight:900;
+font-variant-numeric:tabular-nums;line-height:1}
+.b-center{background:#142334;display:flex;flex-direction:column;
+align-items:center;justify-content:center;padding:8px}
+.b-clock{font-size:clamp(25px,3vw,34px);font-weight:900;
+font-family:monospace;font-variant-numeric:tabular-nums}
+.b-period{font-size:15px;font-weight:800;color:#d9e8f3}
+.popup{position:absolute;top:-34px;font-size:23px;font-weight:900;
+opacity:0;pointer-events:none}
+.popup.home{left:28%}.popup.away{right:28%}
+.popup.pop{animation:rise .65s ease}
+@keyframes rise{0%{opacity:0;transform:translateY(12px) scale(.8)}
+25%{opacity:1;transform:translateY(0) scale(1.1)}
+75%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.15)}}
 @media(max-width:650px){
-.grid{grid-template-columns:1fr}
-.scoreline{gap:4px}
-.score{font-size:36px}
-.team strong{font-size:14px}
-.card{padding:14px}
-.bteam{padding:8px}
-.bcenter{min-width:75px;padding:6px}
-}
-
-/* OBS overlay mode — исправленный блок */
-body.overlay-mode{
-  background:transparent!important;
-  overflow:hidden;
-}
-body.overlay-mode header,
-body.overlay-mode nav,
-body.overlay-mode footer{
-  display:none;
-}
-body.overlay-mode main{
-  display:block!important;
-  max-width:none;
-  margin:0;
-  padding:0;
-}
-body.overlay-mode #overlayPage{
-  display:block!important;
-  position:fixed;
-  left:2%;
-  right:2%;
-  bottom:4%;
-  padding:0;
-  background:transparent;
-}
-body.overlay-mode .overlay-wrap{
-  background:transparent;
-  padding:0;
-  border-radius:0;
-}
-body.overlay-mode .broadcast{
-  max-width:100%;
-  box-shadow:0 4px 20px #0005;
+ .wrap{padding:12px}.grid,.match-list{grid-template-columns:1fr}
+ .scorebar{grid-template-columns:1fr 100px 1fr}
+ .b-team{padding:9px 7px;gap:5px}
+ .b-name{font-size:12px}.b-score{font-size:34px}
+ .b-clock{font-size:21px}.b-period{font-size:12px}
 }
 </style>
 </head>
 <body>
 
-<header>
-<div>
-<div class="brand">SCORE<span>BOARD</span></div>
-<small>Система спортивных трансляций · Унбер</small>
-</div>
-<small>ПРОТОТИП 0.1</small>
-</header>
+<div id="app">
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>UNBER BROADCAST <span class="badge">1.1</span></h1>
+        <div class="muted">Система управления баскетбольным матчем</div>
+      </div>
+      <div class="row">
+        <span id="authStatus" class="muted">Не авторизован</span>
+        <button id="logoutBtn" class="light hidden">Выйти</button>
+      </div>
+    </header>
 
-<nav>
-<button class="tab active" data-page="dashboard">Обзор</button>
-<button class="tab" data-page="operator">Управление матчем</button>
-<button class="tab" data-page="overlayPage">Табло для OBS</button>
-<button class="tab" data-page="tournament">Турнир</button>
-</nav>
+    <section id="loginBox" class="card auth">
+      <h2>Вход организатора</h2>
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Пароль">
+      <button id="loginBtn" class="blue" style="width:100%">Войти</button>
+      <p id="loginError" class="muted"></p>
+    </section>
 
-<main>
-<section id="dashboard" class="page active">
-<h1>Панель Scoreboard</h1>
-<p class="sub">Первый рабочий прототип баскетбольной системы «Унбер».</p>
-<div class="card">
-<span class="pill">МАТЧ В ЭФИРЕ · ДЕМО</span>
-<div style="height:14px"></div>
-<div class="scoreline">
-<div class="team">
-<strong id="dashHome">УНБЕР — 10А</strong>
-<div class="score" id="dashHS">22</div>
-</div>
-<div class="clock">
-<strong id="dashClock">01:51</strong>
-<small id="dashPeriod">1 ЧЕТВЕРТЬ</small>
-</div>
-<div class="team">
-<strong id="dashAway">УНБЕР — 10Б</strong>
-<div class="score" id="dashAS">15</div>
-</div>
-</div>
-</div>
-<div class="grid">
-<div class="card">
-<h2>Быстрый доступ</h2>
-<p class="note">Управляй матчем и наблюдай за изменениями табло.</p>
-<button class="primary" onclick="showPage('operator')">Открыть управление</button>
-</div>
-<div class="card">
-<h2>OBS Browser Source</h2>
-<p class="note">Открой эту же страницу с параметром <b>?overlay=1</b>, чтобы показать только прозрачную плашку.</p>
-<button onclick="copyOverlay()">Копировать адрес табло</button>
-</div>
-</div>
-</section>
+    <div id="main" class="hidden">
+      <div class="tabs">
+        <button class="active" data-tab="match">Матч</button>
+        <button data-tab="playoff">Плей-офф</button>
+        <button data-tab="stats">Статистика</button>
+        <button data-tab="broadcast">Трансляция</button>
+      </div>
 
-<section id="operator" class="page">
-<h1>Управление матчем</h1>
-<p class="sub">Изменения сразу отображаются в табло в этой вкладке.</p>
-<div class="card" id="authCard">
-<h2>Доступ оператора</h2>
-<p class="note" id="authStatus">Войди в аккаунт администратора, чтобы управлять матчем.</p>
-<div class="grid">
-<div>
-<label>Электронная почта</label>
-<input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com">
-</div>
-<div>
-<label>Пароль</label>
-<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Пароль аккаунта">
-</div>
-</div>
-<div class="controls">
-<button class="primary" id="loginBtn">Войти</button>
-<button id="logoutBtn" style="display:none">Выйти</button>
-</div>
+      <section id="panel-match" class="panel active">
+        <div class="card">
+          <h2>Текущий матч</h2>
+          <div class="muted" id="currentMatchLabel">Матч не выбран</div>
+          <div class="grid" style="margin-top:14px">
+            <div class="team">
+              <h3><span id="homeName">Команда 1</span>
+                <span class="badge">Хозяева</span></h3>
+              <div class="score" id="homeScore">0</div>
+              <div class="controls">
+                <button class="blue" data-score="home,1">+1</button>
+                <button class="blue" data-score="home,2">+2</button>
+                <button class="blue" data-score="home,3">+3</button>
+              </div>
+              <button class="light" data-correct="home" style="width:100%;margin-top:8px">−1 (коррекция)</button>
+            </div>
+            <div class="team">
+              <h3><span id="awayName">Команда 2</span>
+                <span class="badge">Гости</span></h3>
+              <div class="score" id="awayScore">0</div>
+              <div class="controls">
+                <button class="red" data-score="away,1">+1</button>
+                <button class="red" data-score="away,2">+2</button>
+                <button class="red" data-score="away,3">+3</button>
+              </div>
+              <button class="light" data-correct="away" style="width:100%;margin-top:8px">−1 (коррекция)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Игровое время</h2>
+          <div class="row" style="justify-content:space-between">
+            <div class="timer" id="timer">10:00</div>
+            <div><span class="badge" id="periodLabel">1-я четверть</span></div>
+          </div>
+          <div class="row" style="margin-top:13px">
+            <button id="startTimer" class="green">Старт</button>
+            <button id="pauseTimer" class="light">Пауза</button>
+            <button id="resetClock" class="light">10:00</button>
+            <button id="nextPeriod" class="light">Следующий период</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Выбор автора попадания</h2>
+          <div id="pendingBox" class="notice hidden">
+            <div id="pendingText"></div>
+            <div class="player-select" style="margin-top:10px">
+              <select id="scorerSelect"></select>
+              <button id="confirmScore" class="blue">Засчитать</button>
+            </div>
+            <button id="cancelScore" class="light" style="margin-top:8px">Отмена</button>
+          </div>
+          <div class="muted" id="pendingHint">
+            Нажми +1, +2 или +3 у команды, затем выбери игрока.
+            Коррекция счёта не меняет статистику игроков.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Дополнительное управление</h2>
+          <div class="grid">
+            <div>
+              <h3>Фолы хозяев: <span id="fh">0</span></h3>
+              <div class="row">
+                <button class="light" data-counter="fh,-1">−</button>
+                <button class="light" data-counter="fh,1">+</button>
+              </div>
+            </div>
+            <div>
+              <h3>Фолы гостей: <span id="fa">0</span></h3>
+              <div class="row">
+                <button class="light" data-counter="fa,-1">−</button>
+                <button class="light" data-counter="fa,1">+</button>
+              </div>
+            </div>
+            <div>
+              <h3>Тайм-ауты хозяев: <span id="th">0</span></h3>
+              <div class="row">
+                <button class="light" data-counter="th,-1">−</button>
+                <button class="light" data-counter="th,1">+</button>
+              </div>
+            </div>
+            <div>
+              <h3>Тайм-ауты гостей: <span id="ta">0</span></h3>
+              <div class="row">
+                <button class="light" data-counter="ta,-1">−</button>
+                <button class="light" data-counter="ta,1">+</button>
+              </div>
+            </div>
+          </div>
+          <button id="resetMatch" class="red" style="margin-top:18px">
+            Сбросить счёт и время текущего матча
+          </button>
+          <p class="muted">Сброс не удаляет накопленные очки игроков турнира.</p>
+        </div>
+      </section>
+
+      <section id="panel-playoff" class="panel">
+        <div class="card">
+          <h2>Расписание плей-офф</h2>
+          <p class="muted">Выбери матч, чтобы загрузить его в управление.</p>
+          <div class="match-list" id="matchList"></div>
+        </div>
+        <div class="card">
+          <h2>Настройка команд матча</h2>
+          <p class="muted">Можно изменить названия команд, например для полуфиналов и финала.</p>
+          <div class="grid">
+            <div><label>Хозяева</label><input id="editHome"></div>
+            <div><label>Гости</label><input id="editAway"></div>
+          </div>
+          <button id="saveTeams" class="blue" style="margin-top:10px">Сохранить названия</button>
+        </div>
+      </section>
+
+      <section id="panel-stats" class="panel">
+        <div class="card">
+          <h2>Бомбардиры турнира</h2>
+          <p class="muted">Общая статистика: групповой этап + плей-офф.</p>
+          <table class="stat-table">
+            <thead><tr><th>#</th><th>Игрок</th><th>Команда</th><th>Очки</th></tr></thead>
+            <tbody id="statsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-broadcast" class="panel">
+        <div class="card">
+          <h2>Табло для OBS</h2>
+          <p>Открой эту страницу в источнике «Браузер» в OBS:</p>
+          <div class="notice">
+            <code>https://kardavlet.github.io/scoreboard-unber/?overlay=1</code>
+          </div>
+          <button id="copyOverlay" class="blue">Скопировать адрес</button>
+          <p class="muted">Фон прозрачный. Рекомендуемый размер источника: 1920 × 1080.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>
 
-<div id="operatorControls">
-<div class="card">
-<div class="grid">
-<div>
-<label>Хозяева</label>
-<input id="homeName" value="УНБЕР — 10А" oninput="update()">
+<div id="overlay">
+  <div class="broadcast">
+    <div id="scorerBanner" class="scorer">
+      <strong id="bannerName"></strong>
+      <small id="bannerDetails"></small>
+    </div>
+    <div id="homePopup" class="popup home"></div>
+    <div id="awayPopup" class="popup away"></div>
+    <div class="scorebar">
+      <div class="b-team home">
+        <span class="b-name" id="bHomeName">КОМАНДА 1</span>
+        <span class="b-score" id="bHomeScore">0</span>
+      </div>
+      <div class="b-center">
+        <div class="b-clock" id="bTimer">10:00</div>
+        <div class="b-period" id="bPeriod">1-я четверть</div>
+      </div>
+      <div class="b-team away">
+        <span class="b-score" id="bAwayScore">0</span>
+        <span class="b-name" id="bAwayName">КОМАНДА 2</span>
+      </div>
+    </div>
+  </div>
 </div>
-<div>
-<label>Гости</label>
-<input id="awayName" value="УНБЕР — 10Б" oninput="update()">
-</div>
-</div>
-<div style="height:16px"></div>
-<div class="scoreline">
-<div class="team">
-<strong id="opHome">УНБЕР — 10А</strong>
-<div class="score" id="opHS">22</div>
-<div class="controls" style="justify-content:center">
-<button class="primary" onclick="add('home',1)">+1</button>
-<button class="primary" onclick="add('home',2)">+2</button>
-<button class="primary" onclick="add('home',3)">+3</button>
-<button onclick="add('home',-1)">−1</button>
-</div>
-</div>
-<div class="clock">
-<strong id="opClock">01:51</strong>
-<small id="opPeriod">1 ЧЕТВЕРТЬ</small>
-</div>
-<div class="team">
-<strong id="opAway">УНБЕР — 10Б</strong>
-<div class="score" id="opAS">15</div>
-<div class="controls" style="justify-content:center">
-<button class="primary" onclick="add('away',1)">+1</button>
-<button class="primary" onclick="add('away',2)">+2</button>
-<button class="primary" onclick="add('away',3)">+3</button>
-<button onclick="add('away',-1)">−1</button>
-</div>
-</div>
-</div>
-</div>
-
-<div class="grid">
-<div class="card">
-<h2>Игровое время</h2>
-<div class="grid">
-<div>
-<label>Минуты</label>
-<input id="minutes" type="number" min="0" max="99" value="1">
-</div>
-<div>
-<label>Секунды</label>
-<input id="seconds" type="number" min="0" max="59" value="51">
-</div>
-</div>
-<div class="controls">
-<button class="primary" id="timerBtn" onclick="toggleTimer()">▶ Старт</button>
-<button onclick="setClock(600)">10:00</button>
-<button onclick="setClock(0)">00:00</button>
-</div>
-<p class="note">Таймер работает, пока открыта панель управления.</p>
-</div>
-
-<div class="card">
-<h2>Период и показатели</h2>
-<label>Четверть</label>
-<div class="controls">
-<button onclick="period(-1)">−</button>
-<button class="dark" id="periodValue">1</button>
-<button onclick="period(1)">+</button>
-</div>
-<div class="grid" style="margin-top:14px">
-<div>
-<label>Фолы хозяев</label>
-<input id="fHome" type="number" min="0" value="4" onchange="update()">
-</div>
-<div>
-<label>Фолы гостей</label>
-<input id="fAway" type="number" min="0" value="1" onchange="update()">
-</div>
-<div>
-<label>Тайм-ауты хозяев</label>
-<input id="tHome" type="number" min="0" value="0" onchange="update()">
-</div>
-<div>
-<label>Тайм-ауты гостей</label>
-<input id="tAway" type="number" min="0" value="1" onchange="update()">
-</div>
-</div>
-</div>
-</div>
-<div class="controls">
-<button class="danger" onclick="resetMatch()">Сбросить матч</button>
-<button onclick="showPage('overlayPage')">Посмотреть табло</button>
-</div>
-</div>
-</section>
-
-<section id="overlayPage" class="page">
-<h1>Табло для трансляции</h1>
-<p class="sub">Предпросмотр графики. Для OBS используй адрес страницы с параметром ?overlay=1.</p>
-<div class="overlay-wrap">
-<div class="broadcast">
-<div class="bteam">
-<span class="bname" id="ovHome">УНБЕР — 10А</span>
-<span class="bscore" id="ovHS">22</span>
-</div>
-<div class="bcenter">
-<div class="bclock" id="ovClock">01:51</div>
-<div class="bperiod" id="ovPeriod">1 ЧЕТВЕРТЬ</div>
-</div>
-<div class="bteam right">
-<span class="bname" id="ovAway">УНБЕР — 10Б</span>
-<span class="bscore" id="ovAS">15</span>
-</div>
-</div>
-<div class="bbottom">
-<span id="ovFHome">ФОЛЫ 4 · ТАЙМ-АУТЫ 0</span>
-<span>БЛ 2026</span>
-<span id="ovFAway">ФОЛЫ 1 · ТАЙМ-АУТЫ 1</span>
-</div>
-</div>
-</section>
-
-<section id="tournament" class="page">
-<h1>Турнир «Унбер»</h1>
-<p class="sub">Демонстрационная структура. Редактирование команд и результатов добавим следующим этапом.</p>
-<div class="card">
-<h2>Турнирная таблица · группа А</h2>
-<table class="table">
-<thead>
-<tr><th>Команда</th><th>И</th><th>В</th><th>П</th><th>О</th></tr>
-</thead>
-<tbody>
-<tr><td>УНБЕР — 10А</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>УНБЕР — 10Б</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-</tbody>
-</table>
-</div>
-<div class="card">
-<h2>Расписание</h2>
-<p class="note">Здесь появятся матчи, время начала, площадка и итоговые результаты.</p>
-</div>
-</section>
-</main>
-
-<footer>Scoreboard · Унбер · прототип 0.1</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getDatabase,ref,onValue,get,set,update,runTransaction
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import {
+  getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyC4QGlxUx3CeeOEuT1V4IocH3NvX3tellM",
-  authDomain: "scoreboard-unber.firebaseapp.com",
-  databaseURL: "https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "scoreboard-unber",
-  storageBucket: "scoreboard-unber.firebasestorage.app",
-  messagingSenderId: "866021006077",
-  appId: "1:866021006077:web:1e413859aaf82c02867c94",
-  measurementId: "G-TSQYPY91F2"
+const firebaseConfig={
+  apiKey:"AIzaSyC4C4QXlUx3CeeOEuT1V4IocH3NvX3tellM",
+  authDomain:"scoreboard-unber.firebaseapp.com",
+  databaseURL:"https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"scoreboard-unber",
+  storageBucket:"scoreboard-unber.firebasestorage.app",
+  messagingSenderId:"866021006077",
+  appId:"1:866021006077:web:1e413859aaf82c02867c94",
+  measurementId:"G-TSQYPY91F2"
 };
 
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
 const db=getDatabase(app);
-const matchRef=ref(db,'scoreboard');
+const auth=getAuth(app);
+const matchRef=ref(db,"scoreboard");
+const statsRef=ref(db,"tournament/playerStats");
+const scorerRef=ref(db,"tournament/lastScorer");
+const playoffRef=ref(db,"playoff");
 
-const state={
-  home:'УНБЕР — 10А',
-  away:'УНБЕР — 10Б',
-  hs:22,
-  as:15,
-  period:1,
-  seconds:111,
-  fh:4,
-  fa:1,
-  th:0,
-  ta:1,
-  running:false
+const teams={
+"8Б":[
+["Нафиков Данис",65],["Салахов Булат",6],["Хайруллин Булат",4],
+["Татьянкин Александр",0],["Явкин Александр",24],["Брындин Лукьян",23]],
+"6Ж":[
+["Афлятунов Эмиль",4],["Идрисов Искандер",2],["Шамсудинов Карим",20],
+["Арсланов Радмир",0],["Просвиркин Матвей",0],["Зайнутдинов Радмир",0],
+["Гилязов Салахуддин",0]],
+"7Е":[
+["Шуматов Игорь",25],["Макушев Арсений",13],["Давлетшин Дамир",6],
+["Хафизов Самат",2],["Галалов Булат",0],["Арсланов Фидель",2],
+["Егошин Юрий",2]],
+"8Д":[
+["Гимаев Радель",4],["Ганиев Эльмир",2],["Хасьянов Дамир",31],
+["Зуев Данил",4],["Храменков Эмиль",0],["Шахабалов Иван",5],
+["Латыпов Арсений",0]],
+"8А":[
+["Мурадян Рафаэль",11],["Хисанов Тимур",2],["Коростелев Кирилл",0],
+["Пьянов Кирилл",31],["Николаев Дмитрий",2],["Салимов Амир",0]],
+"7Б":[
+["Нуруллин Камиль",45],["Брискин Георгий",21],["Фаткуллин Ислам",10],
+["Саттаров Альмир",2],["Носкова Дарина",0],
+["Файзрахманов Мухаммад",0],["Матвеев Динар",0]],
+"7Д":[
+["Кутдусов Марат",16],["Латыпов Остап",14],["Давлетшин Нияз",21],
+["Саттаров Рафаэль",1],["Шадрин Мирон",23],["Аббасов Абалфаз",0]],
+"6И":[
+["Мамлеев Амир",8],["Харрасов Данил",23],["Сираев Данияр",5],
+["Воловиков Кирилл",9],["Золотутина Настя",0],["Юсупов Тимерлан",0],
+["Краснов Ростислав",0],["Адиев Арсен",0],["Ефремов Демид",0]]
 };
 
-let tick=null;
-let isAdmin=false;
-let applyingRemote=false;
-let saveTimer=null;
+const matches={
+qf1:{time:"08:00",stage:"Четвертьфинал",home:"8Б",away:"6Ж"},
+qf2:{time:"08:35",stage:"Четвертьфинал",home:"7Е",away:"8Д"},
+qf3:{time:"09:10",stage:"Четвертьфинал",home:"8А",away:"7Б"},
+qf4:{time:"09:45",stage:"Четвертьфинал",home:"7Д",away:"6И"},
+sf1:{time:"10:30",stage:"Полуфинал",home:"Победитель 1-го ЧФ",away:"Победитель 2-го ЧФ"},
+sf2:{time:"11:15",stage:"Полуфинал",home:"Победитель 3-го ЧФ",away:"Победитель 4-го ЧФ"},
+third:{time:"12:15",stage:"Матч за 3-е место",home:"Проигравший ПФ 1",away:"Проигравший ПФ 2"},
+final:{time:"12:50",stage:"Финал",home:"Победитель ПФ 1",away:"Победитель ПФ 2"}
+};
 
-function fmt(s){
-  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const defaultState={
+ home:"8Б",away:"6Ж",hs:0,as:0,period:1,seconds:600,
+ fh:0,fa:0,th:0,ta:0,running:false
+};
+let state={...defaultState};
+let currentMatch="qf1";
+let playerStats={};
+let pending=null;
+let timerInterval=null;
+let previousHome=null,previousAway=null;
+let previousScorerTimestamp=0;
+
+const $=id=>document.getElementById(id);
+const isOverlay=new URLSearchParams(location.search).get("overlay")==="1";
+if(isOverlay)document.body.classList.add("overlay-mode");
+
+function safeKey(team,name){
+ return (team+"_"+name).replace(/[.#$/\[\]]/g,"_").replace(/\s+/g,"_");
+}
+function makeSeed(){
+ const result={};
+ Object.entries(teams).forEach(([team,players])=>{
+  players.forEach(([name,points])=>{
+   const id=safeKey(team,name);
+   result[id]={name,team,points};
+  });
+ });
+ return result;
+}
+async function initializeData(){
+ const [s,p]=await Promise.all([get(statsRef),get(playoffRef)]);
+ if(!s.exists())await set(statsRef,makeSeed());
+ if(!p.exists()){
+  await set(playoffRef,{currentMatch:"qf1",matches});
+ }
 }
 
+function fmt(seconds){
+ seconds=Math.max(0,Number(seconds)||0);
+ return String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+ String(seconds%60).padStart(2,"0");
+}
+function periodName(n){
+ return n<=4?`${n}-я четверть`:`${n-4}-й овертайм`;
+}
+function saveState(patch){
+ state={...state,...patch};
+ if(auth.currentUser)update(matchRef,patch).catch(console.error);
+ render();
+}
 function render(){
-  const ids={
-    dashHome:state.home,
-    dashAway:state.away,
-    opHome:state.home,
-    opAway:state.away,
-    ovHome:state.home,
-    ovAway:state.away,
-    dashHS:state.hs,
-    opHS:state.hs,
-    ovHS:state.hs,
-    dashAS:state.as,
-    opAS:state.as,
-    ovAS:state.as,
-    dashClock:fmt(state.seconds),
-    opClock:fmt(state.seconds),
-    ovClock:fmt(state.seconds),
-    dashPeriod:state.period+' ЧЕТВЕРТЬ',
-    opPeriod:state.period+' ЧЕТВЕРТЬ',
-    ovPeriod:state.period+' ЧЕТВЕРТЬ',
-    periodValue:state.period,
-    ovFHome:`ФОЛЫ ${state.fh} · ТАЙМ-АУТЫ ${state.th}`,
-    ovFAway:`ФОЛЫ ${state.fa} · ТАЙМ-АУТЫ ${state.ta}`
-  };
+ $("homeName").textContent=state.home;
+ $("awayName").textContent=state.away;
+ $("homeScore").textContent=state.hs||0;
+ $("awayScore").textContent=state.as||0;
+ $("timer").textContent=fmt(state.seconds);
+ $("periodLabel").textContent=periodName(state.period||1);
+ ["fh","fa","th","ta"].forEach(k=>$(k).textContent=state[k]||0);
+ $("bHomeName").textContent=state.home;
+ $("bAwayName").textContent=state.away;
+ $("bHomeScore").textContent=state.hs||0;
+ $("bAwayScore").textContent=state.as||0;
+ $("bTimer").textContent=fmt(state.seconds);
+ $("bPeriod").textContent=periodName(state.period||1);
+}
+function showTab(name){
+ document.querySelectorAll(".tabs button").forEach(b=>
+  b.classList.toggle("active",b.dataset.tab===name));
+ document.querySelectorAll(".panel").forEach(p=>
+  p.classList.toggle("active",p.id==="panel-"+name));
+}
+document.querySelectorAll(".tabs button").forEach(b=>
+ b.addEventListener("click",()=>showTab(b.dataset.tab)));
 
-  Object.entries(ids).forEach(([id,v])=>{
-    let e=document.getElementById(id);
-    if(e)e.textContent=v;
+function playerList(team){
+ return Object.entries(playerStats)
+  .filter(([id,p])=>p.team===team)
+  .sort((a,b)=>a[1].name.localeCompare(b[1].name,"ru"));
+}
+function openScorer(side,points){
+ const team=side==="home"?state.home:state.away;
+ const players=playerList(team);
+ if(!players.length){
+  alert("Не найден состав команды "+team);
+  return;
+ }
+ pending={side,points,team};
+ $("pendingText").textContent=`${team}: засчитать ${points} ${points===1?"очко":"очка"}. Выбери игрока:`;
+ $("scorerSelect").innerHTML=players.map(([id,p])=>
+  `<option value="${id}">${p.name} (${p.points||0} оч.)</option>`).join("");
+ $("pendingBox").classList.remove("hidden");
+ $("pendingHint").classList.add("hidden");
+}
+document.querySelectorAll("[data-score]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  if(!auth.currentUser)return alert("Сначала войди в аккаунт.");
+  const [side,points]=b.dataset.score.split(",");
+  openScorer(side,Number(points));
+ });
+});
+$("cancelScore").onclick=()=>{
+ pending=null;$("pendingBox").classList.add("hidden");
+ $("pendingHint").classList.remove("hidden");
+};
+$("confirmScore").onclick=async()=>{
+ if(!pending)return;
+ const id=$("scorerSelect").value;
+ const p=playerStats[id];
+ if(!p)return alert("Игрок не найден.");
+ const {side,points}=pending;
+ const scoreKey=side==="home"?"hs":"as";
+ const newScore=(Number(state[scoreKey])||0)+points;
+ try{
+  await runTransaction(ref(db,"tournament/playerStats/"+id),current=>{
+   if(!current)return current;
+   current.points=(Number(current.points)||0)+points;
+   return current;
   });
-
-  for(const [id,v] of Object.entries({
-    homeName:state.home,
-    awayName:state.away,
-    fHome:state.fh,
-    fAway:state.fa,
-    tHome:state.th,
-    tAway:state.ta
-  })){
-    const e=document.getElementById(id);
-    if(e && document.activeElement!==e)e.value=v;
-  }
-
-  const m=document.getElementById('minutes');
-  const s=document.getElementById('seconds');
-
-  if(m&&document.activeElement!==m)m.value=Math.floor(state.seconds/60);
-  if(s&&document.activeElement!==s)s.value=state.seconds%60;
-
-  const tb=document.getElementById('timerBtn');
-  if(tb)tb.textContent=state.running?'Ⅱ Пауза':'▶ Старт';
-}
-
-function persist(){
-  if(!isAdmin||applyingRemote)return;
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>{
-    set(matchRef,{...state}).catch(e=>{
-      document.getElementById('authStatus').textContent='Ошибка сохранения: '+e.message;
-    });
-  },120);
-}
-
-function update(){
-  state.home=document.getElementById('homeName')?.value||state.home;
-  state.away=document.getElementById('awayName')?.value||state.away;
-  state.fh=+document.getElementById('fHome')?.value||0;
-  state.fa=+document.getElementById('fAway')?.value||0;
-  state.th=+document.getElementById('tHome')?.value||0;
-  state.ta=+document.getElementById('tAway')?.value||0;
-  render();
-  persist();
-}
-
-function add(side,n){
-  let k=side==='home'?'hs':'as';
-  state[k]=Math.max(0,state[k]+n);
-  render();
-  persist();
-}
-
-function setClock(n){
-  state.seconds=n;
-  render();
-  persist();
-}
-
-function period(n){
-  state.period=Math.max(1,Math.min(4,state.period+n));
-  render();
-  persist();
-}
-
-function toggleTimer(){
-  state.running=!state.running;
-
-  if(state.running){
-    tick=setInterval(()=>{
-      if(state.seconds>0){
-        state.seconds--;
-        render();
-        persist();
-      }else{
-        state.running=false;
-        clearInterval(tick);
-        render();
-        persist();
-      }
-    },1000);
-  }else{
-    clearInterval(tick);
-    render();
-    persist();
-  }
-}
-
-function resetMatch(){
-  if(!confirm('Сбросить счёт и время?'))return;
-  state.hs=0;
-  state.as=0;
-  state.seconds=600;
-  state.period=1;
-  state.running=false;
-  clearInterval(tick);
-  render();
-  persist();
-}
-
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.toggle('active',p.id===id);
+  const updated=await get(ref(db,"tournament/playerStats/"+id));
+  if(updated.exists())playerStats[id]=updated.val();
+  await update(matchRef,{[scoreKey]:newScore});
+  state[scoreKey]=newScore;
+  const scorer=playerStats[id];
+  await set(scorerRef,{
+   eventId:String(Date.now()),playerId:id,name:scorer.name,
+   team:scorer.team,pointsAdded:points,
+   totalPoints:scorer.points,timestamp:Date.now()
   });
+  pending=null;
+  $("pendingBox").classList.add("hidden");
+  $("pendingHint").classList.remove("hidden");
+  render();renderStats();
+ }catch(e){alert("Не удалось сохранить: "+e.message);}
+};
 
-  document.querySelectorAll('.tab').forEach(t=>{
-    t.classList.toggle('active',t.dataset.page===id);
-  });
-}
-
-function copyOverlay(){
-  let u=location.href.split('?')[0]+'?overlay=1';
-  navigator.clipboard?.writeText(u);
-  alert('Адрес табло: '+u);
-}
-
-function setOperatorAccess(user){
-  isAdmin=!!user;
-
-  document.getElementById('authStatus').textContent=user
-    ?'Вход выполнен. Управление доступно.'
-    :'Войди в аккаунт администратора, чтобы управлять матчем.';
-
-  document.getElementById('loginBtn').style.display=user?'none':'inline-block';
-  document.getElementById('logoutBtn').style.display=user?'inline-block':'none';
-
-  document.querySelectorAll('#operatorControls input,#operatorControls button').forEach(e=>{
-    e.disabled=!user;
-  });
-}
-
-Object.assign(window,{
-  update,
-  add,
-  setClock,
-  period,
-  toggleTimer,
-  resetMatch,
-  showPage,
-  copyOverlay
+document.querySelectorAll("[data-correct]").forEach(b=>{
+ b.onclick=()=>{
+  const side=b.dataset.correct;
+  const key=side==="home"?"hs":"as";
+  if(!auth.currentUser)return;
+  if((state[key]||0)<=0)return;
+  saveState({[key]:state[key]-1});
+ };
+});
+document.querySelectorAll("[data-counter]").forEach(b=>{
+ b.onclick=()=>{
+  const [key,delta]=b.dataset.counter.split(",");
+  saveState({[key]:Math.max(0,(state[key]||0)+Number(delta))});
+ };
 });
 
-document.querySelectorAll('.tab').forEach(t=>{
-  t.addEventListener('click',()=>showPage(t.dataset.page));
-});
+function stopTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ timerInterval=null;
+}
+function startTimer(){
+ if(state.running)return;
+ if(state.seconds<=0)return;
+ saveState({running:true});
+ timerInterval=setInterval(()=>{
+  if(!state.running){stopTimer();return;}
+  const next=Math.max(0,state.seconds-1);
+  state.seconds=next;
+  if(next===0){state.running=false;stopTimer();}
+  update(matchRef,{seconds:next,running:state.running});
+  render();
+ },1000);
+}
+$("startTimer").onclick=startTimer;
+$("pauseTimer").onclick=()=>{
+ stopTimer();saveState({running:false});
+};
+$("resetClock").onclick=()=>{
+ stopTimer();saveState({seconds:600,running:false});
+};
+$("nextPeriod").onclick=()=>{
+ stopTimer();saveState({period:(state.period||1)+1,seconds:600,running:false});
+};
+$("resetMatch").onclick=()=>{
+ if(!confirm("Сбросить счёт и время этого матча? Статистика игроков сохранится."))return;
+ stopTimer();
+ saveState({hs:0,as:0,seconds:600,period:1,running:false,
+ fh:0,fa:0,th:0,ta:0});
+};
 
-document.getElementById('loginBtn').addEventListener('click',async()=>{
-  const email=document.getElementById('loginEmail').value.trim();
-  const password=document.getElementById('loginPassword').value;
+function renderMatches(){
+ $("matchList").innerHTML=Object.entries(matches).map(([id,m])=>{
+  const selected=id===currentMatch;
+  return `<button class="match-option ${selected?"selected":""}" data-match="${id}">
+   <b>${m.time} · ${m.stage}</b><br>${m.home} — ${m.away}
+  </button>`;
+ }).join("");
+ document.querySelectorAll("[data-match]").forEach(b=>
+  b.onclick=()=>selectMatch(b.dataset.match));
+}
+async function selectMatch(id){
+ currentMatch=id;
+ const m=matches[id];
+ if(!m)return;
+ stopTimer();
+ pending=null;
+ $("pendingBox").classList.add("hidden");
+ $("pendingHint").classList.remove("hidden");
+ state={...state,home:m.home,away:m.away,hs:0,as:0,
+ seconds:600,period:1,running:false,fh:0,fa:0,th:0,ta:0};
+ await update(matchRef,state);
+ await update(playoffRef,{currentMatch:id});
+ $("currentMatchLabel").textContent=`${m.time} · ${m.stage}`;
+ $("editHome").value=m.home;
+ $("editAway").value=m.away;
+ render();renderMatches();
+ showTab("match");
+}
+$("saveTeams").onclick=async()=>{
+ if(!auth.currentUser)return;
+ const home=$("editHome").value.trim();
+ const away=$("editAway").value.trim();
+ if(!home||!away)return alert("Заполни оба названия.");
+ matches[currentMatch].home=home;
+ matches[currentMatch].away=away;
+ await update(ref(db,"playoff/matches/"+currentMatch),{home,away});
+ saveState({home,away});
+ $("currentMatchLabel").textContent=
+  `${matches[currentMatch].time} · ${matches[currentMatch].stage}`;
+ renderMatches();
+};
 
-  if(!email||!password){
-    document.getElementById('authStatus').textContent='Введи электронную почту и пароль.';
-    return;
-  }
+function renderStats(){
+ const rows=Object.entries(playerStats).sort((a,b)=>
+  (Number(b[1].points)||0)-(Number(a[1].points)||0)||
+  a[1].name.localeCompare(b[1].name,"ru"));
+ $("statsBody").innerHTML=rows.map(([id,p],i)=>
+  `<tr><td>${i+1}</td><td>${p.name}</td><td>${p.team}</td>
+  <td><b>${p.points||0}</b></td></tr>`).join("");
+}
 
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-  }catch(e){
-    document.getElementById('authStatus').textContent='Не удалось войти: '+e.message;
-  }
-});
-
-document.getElementById('logoutBtn').addEventListener('click',()=>signOut(auth));
-
-onAuthStateChanged(auth,user=>setOperatorAccess(user));
+let bannerTimeout;
+function showScorer(s){
+ $("bannerName").textContent=`${s.name} · +${s.pointsAdded}`;
+ $("bannerDetails").textContent=
+  `${s.team} · всего ${s.totalPoints} очков в турнире`;
+ $("scorerBanner").classList.add("show");
+ clearTimeout(bannerTimeout);
+ bannerTimeout=setTimeout(()=>$("scorerBanner").classList.remove("show"),3000);
+}
 
 onValue(matchRef,snap=>{
-  const data=snap.val();
-  if(!data)return;
-
-  applyingRemote=true;
-  Object.assign(state,data);
-
-  if(!isAdmin){
-    state.running=false;
-    clearInterval(tick);
+ if(!snap.exists())return;
+ const incoming=snap.val();
+ const oldHome=state.hs,oldAway=state.as;
+ state={...defaultState,...incoming};
+ if(isOverlay){
+  if(previousHome!==null&&state.hs>previousHome){
+   showPopup("home",state.hs-previousHome);
   }
-
-  render();
-  applyingRemote=false;
+  if(previousAway!==null&&state.as>previousAway){
+   showPopup("away",state.as-previousAway);
+  }
+ }
+ previousHome=state.hs;previousAway=state.as;
+ if(state.running&&!timerInterval)startTimer();
+ if(!state.running)stopTimer();
+ render();
+});
+onValue(statsRef,snap=>{
+ playerStats=snap.val()||{};
+ renderStats();
+});
+onValue(scorerRef,snap=>{
+ if(!isOverlay||!snap.exists())return;
+ const s=snap.val();
+ if(s.timestamp&&s.timestamp!==previousScorerTimestamp){
+  previousScorerTimestamp=s.timestamp;
+  showScorer(s);
+ }
+});
+onValue(playoffRef,snap=>{
+ if(!snap.exists())return;
+ const data=snap.val();
+ if(data.currentMatch&&matches[data.currentMatch]){
+  currentMatch=data.currentMatch;
+  $("currentMatchLabel").textContent=
+   `${matches[currentMatch].time} · ${matches[currentMatch].stage}`;
+ }
+ renderMatches();
 });
 
-const params=new URLSearchParams(location.search);
-
-if(params.get('overlay')==='1'){
-  document.body.classList.add('overlay-mode');
-  document.getElementById('overlayPage').classList.add('active');
+function showPopup(side,points){
+ const el=$(side==="home"?"homePopup":"awayPopup");
+ el.textContent="+"+points;
+ el.classList.remove("pop");
+ void el.offsetWidth;
+ el.classList.add("pop");
+ const score=$(side==="home"?"bHomeScore":"bAwayScore");
+ score.classList.remove("bump");
+ void score.offsetWidth;
+ score.classList.add("bump");
 }
 
-document.getElementById('minutes').addEventListener('change',()=>{
-  state.seconds=Math.max(
-    0,
-    (+document.getElementById('minutes').value||0)*60+
-    (+document.getElementById('seconds').value||0)
-  );
-  render();
-  persist();
+$("loginBtn").onclick=async()=>{
+ $("loginError").textContent="";
+ try{
+  await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+ }catch(e){$("loginError").textContent="Ошибка входа: "+e.message;}
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ $("loginBox").classList.toggle("hidden",!!user||isOverlay);
+ $("main").classList.toggle("hidden",!user||isOverlay);
+ $("logoutBtn").classList.toggle("hidden",!user||isOverlay);
+ $("authStatus").textContent=user?"Организатор авторизован":"Не авторизован";
+ if(user){
+  try{await initializeData();}
+  catch(e){alert("Ошибка инициализации базы: "+e.message);}
+ }
 });
+$("copyOverlay").onclick=async()=>{
+ const url=location.origin+location.pathname+"?overlay=1";
+ try{await navigator.clipboard.writeText(url);alert("Адрес скопирован.");}
+ catch(e){prompt("Скопируй адрес:",url);}
+};
 
-document.getElementById('seconds').addEventListener('change',()=>{
-  state.seconds=Math.max(
-    0,
-    (+document.getElementById('minutes').value||0)*60+
-    Math.min(59,(+document.getElementById('seconds').value||0))
-  );
-  render();
-  persist();
-});
-
-document.getElementById('homeName').addEventListener('input',update);
-document.getElementById('awayName').addEventListener('input',update);
-
+if(isOverlay){
+ $("overlay").style.display="flex";
+ $("app").style.display="none";
+}
 render();
-setOperatorAccess(null);
+renderMatches();
 </script>
 </body>
 </html>
