@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -54,7 +53,6 @@ input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;fon
 .bperiod{font-size:10px;font-weight:900;text-transform:uppercase;color:#66717d}
 .bbottom{max-width:900px;margin:auto;background:var(--blue);color:white;padding:6px 12px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.3px}
 footer{text-align:center;color:#8793a0;font-size:12px;padding:25px}
-
 @media(max-width:650px){
 .grid{grid-template-columns:1fr}
 .scoreline{gap:4px}
@@ -65,45 +63,44 @@ footer{text-align:center;color:#8793a0;font-size:12px;padding:25px}
 .bcenter{min-width:75px;padding:6px}
 }
 
-/* OBS overlay mode — исправлено */
+/* OBS overlay mode — исправленный блок */
 body.overlay-mode{
-background:transparent!important;
-overflow:hidden;
+  background:transparent!important;
+  overflow:hidden;
 }
 body.overlay-mode header,
 body.overlay-mode nav,
 body.overlay-mode footer{
-display:none!important;
+  display:none;
 }
 body.overlay-mode main{
-display:block!important;
-max-width:none;
-width:100%;
-margin:0;
-padding:0;
+  display:block!important;
+  max-width:none;
+  margin:0;
+  padding:0;
 }
 body.overlay-mode #overlayPage{
-display:block!important;
-position:fixed;
-left:2%;
-right:2%;
-bottom:4%;
-padding:0;
-background:transparent;
+  display:block!important;
+  position:fixed;
+  left:2%;
+  right:2%;
+  bottom:4%;
+  padding:0;
+  background:transparent;
 }
 body.overlay-mode .overlay-wrap{
-background:transparent;
-padding:0;
-border-radius:0;
+  background:transparent;
+  padding:0;
+  border-radius:0;
 }
 body.overlay-mode .broadcast{
-max-width:100%;
-box-shadow:0 4px 20px #0005;
+  max-width:100%;
+  box-shadow:0 4px 20px #0005;
 }
 </style>
 </head>
-
 <body>
+
 <header>
 <div>
 <div class="brand">SCORE<span>BOARD</span></div>
@@ -123,7 +120,6 @@ box-shadow:0 4px 20px #0005;
 <section id="dashboard" class="page active">
 <h1>Панель Scoreboard</h1>
 <p class="sub">Первый рабочий прототип баскетбольной системы «Унбер».</p>
-
 <div class="card">
 <span class="pill">МАТЧ В ЭФИРЕ · ДЕМО</span>
 <div style="height:14px"></div>
@@ -142,7 +138,6 @@ box-shadow:0 4px 20px #0005;
 </div>
 </div>
 </div>
-
 <div class="grid">
 <div class="card">
 <h2>Быстрый доступ</h2>
@@ -160,7 +155,6 @@ box-shadow:0 4px 20px #0005;
 <section id="operator" class="page">
 <h1>Управление матчем</h1>
 <p class="sub">Изменения сразу отображаются в табло в этой вкладке.</p>
-
 <div class="card" id="authCard">
 <h2>Доступ оператора</h2>
 <p class="note" id="authStatus">Войди в аккаунт администратора, чтобы управлять матчем.</p>
@@ -192,9 +186,7 @@ box-shadow:0 4px 20px #0005;
 <input id="awayName" value="УНБЕР — 10Б" oninput="update()">
 </div>
 </div>
-
 <div style="height:16px"></div>
-
 <div class="scoreline">
 <div class="team">
 <strong id="opHome">УНБЕР — 10А</strong>
@@ -206,12 +198,10 @@ box-shadow:0 4px 20px #0005;
 <button onclick="add('home',-1)">−1</button>
 </div>
 </div>
-
 <div class="clock">
 <strong id="opClock">01:51</strong>
 <small id="opPeriod">1 ЧЕТВЕРТЬ</small>
 </div>
-
 <div class="team">
 <strong id="opAway">УНБЕР — 10Б</strong>
 <div class="score" id="opAS">15</div>
@@ -254,7 +244,6 @@ box-shadow:0 4px 20px #0005;
 <button class="dark" id="periodValue">1</button>
 <button onclick="period(1)">+</button>
 </div>
-
 <div class="grid" style="margin-top:14px">
 <div>
 <label>Фолы хозяев</label>
@@ -275,7 +264,6 @@ box-shadow:0 4px 20px #0005;
 </div>
 </div>
 </div>
-
 <div class="controls">
 <button class="danger" onclick="resetMatch()">Сбросить матч</button>
 <button onclick="showPage('overlayPage')">Посмотреть табло</button>
@@ -286,7 +274,6 @@ box-shadow:0 4px 20px #0005;
 <section id="overlayPage" class="page">
 <h1>Табло для трансляции</h1>
 <p class="sub">Предпросмотр графики. Для OBS используй адрес страницы с параметром ?overlay=1.</p>
-
 <div class="overlay-wrap">
 <div class="broadcast">
 <div class="bteam">
@@ -313,7 +300,6 @@ box-shadow:0 4px 20px #0005;
 <section id="tournament" class="page">
 <h1>Турнир «Унбер»</h1>
 <p class="sub">Демонстрационная структура. Редактирование команд и результатов добавим следующим этапом.</p>
-
 <div class="card">
 <h2>Турнирная таблица · группа А</h2>
 <table class="table">
@@ -326,7 +312,6 @@ box-shadow:0 4px 20px #0005;
 </tbody>
 </table>
 </div>
-
 <div class="card">
 <h2>Расписание</h2>
 <p class="note">Здесь появятся матчи, время начала, площадка и итоговые результаты.</p>
@@ -338,241 +323,235 @@ box-shadow:0 4px 20px #0005;
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {
-getAuth,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {
-getDatabase,
-ref,
-set,
-onValue
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 const firebaseConfig = {
-apiKey: "AIzaSyC4QGlxUx3CeeOEuT1V4IocH3NvX3tellM",
-authDomain: "scoreboard-unber.firebaseapp.com",
-databaseURL: "https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
-projectId: "scoreboard-unber",
-storageBucket: "scoreboard-unber.firebasestorage.app",
-messagingSenderId: "866021006077",
-appId: "1:866021006077:web:1e413859aaf82c02867c94",
-measurementId: "G-TSQYPY91F2"
+  apiKey: "AIzaSyC4QGlxUx3CeeOEuT1V4IocH3NvX3tellM",
+  authDomain: "scoreboard-unber.firebaseapp.com",
+  databaseURL: "https://scoreboard-unber-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "scoreboard-unber",
+  storageBucket: "scoreboard-unber.firebasestorage.app",
+  messagingSenderId: "866021006077",
+  appId: "1:866021006077:web:1e413859aaf82c02867c94",
+  measurementId: "G-TSQYPY91F2"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
-const matchRef = ref(db,'scoreboard');
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+const matchRef=ref(db,'scoreboard');
 
-const state = {
-home:'УНБЕР — 10А',
-away:'УНБЕР — 10Б',
-hs:22,
-as:15,
-period:1,
-seconds:111,
-fh:4,
-fa:1,
-th:0,
-ta:1,
-running:false
+const state={
+  home:'УНБЕР — 10А',
+  away:'УНБЕР — 10Б',
+  hs:22,
+  as:15,
+  period:1,
+  seconds:111,
+  fh:4,
+  fa:1,
+  th:0,
+  ta:1,
+  running:false
 };
 
-let tick = null;
-let isAdmin = false;
-let applyingRemote = false;
-let saveTimer = null;
+let tick=null;
+let isAdmin=false;
+let applyingRemote=false;
+let saveTimer=null;
 
 function fmt(s){
-return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
 
 function render(){
-const ids = {
-dashHome:state.home,
-dashAway:state.away,
-opHome:state.home,
-opAway:state.away,
-ovHome:state.home,
-ovAway:state.away,
-dashHS:state.hs,
-opHS:state.hs,
-ovHS:state.hs,
-dashAS:state.as,
-opAS:state.as,
-ovAS:state.as,
-dashClock:fmt(state.seconds),
-opClock:fmt(state.seconds),
-ovClock:fmt(state.seconds),
-dashPeriod:state.period+' ЧЕТВЕРТЬ',
-opPeriod:state.period+' ЧЕТВЕРТЬ',
-ovPeriod:state.period+' ЧЕТВЕРТЬ',
-periodValue:state.period,
-ovFHome:`ФОЛЫ ${state.fh} · ТАЙМ-АУТЫ ${state.th}`,
-ovFAway:`ФОЛЫ ${state.fa} · ТАЙМ-АУТЫ ${state.ta}`
-};
+  const ids={
+    dashHome:state.home,
+    dashAway:state.away,
+    opHome:state.home,
+    opAway:state.away,
+    ovHome:state.home,
+    ovAway:state.away,
+    dashHS:state.hs,
+    opHS:state.hs,
+    ovHS:state.hs,
+    dashAS:state.as,
+    opAS:state.as,
+    ovAS:state.as,
+    dashClock:fmt(state.seconds),
+    opClock:fmt(state.seconds),
+    ovClock:fmt(state.seconds),
+    dashPeriod:state.period+' ЧЕТВЕРТЬ',
+    opPeriod:state.period+' ЧЕТВЕРТЬ',
+    ovPeriod:state.period+' ЧЕТВЕРТЬ',
+    periodValue:state.period,
+    ovFHome:`ФОЛЫ ${state.fh} · ТАЙМ-АУТЫ ${state.th}`,
+    ovFAway:`ФОЛЫ ${state.fa} · ТАЙМ-АУТЫ ${state.ta}`
+  };
 
-Object.entries(ids).forEach(([id,v])=>{
-let e=document.getElementById(id);
-if(e)e.textContent=v;
-});
+  Object.entries(ids).forEach(([id,v])=>{
+    let e=document.getElementById(id);
+    if(e)e.textContent=v;
+  });
 
-for(const [id,v] of Object.entries({
-homeName:state.home,
-awayName:state.away,
-fHome:state.fh,
-fAway:state.fa,
-tHome:state.th,
-tAway:state.ta
-})){
-const e=document.getElementById(id);
-if(e && document.activeElement!==e)e.value=v;
-}
+  for(const [id,v] of Object.entries({
+    homeName:state.home,
+    awayName:state.away,
+    fHome:state.fh,
+    fAway:state.fa,
+    tHome:state.th,
+    tAway:state.ta
+  })){
+    const e=document.getElementById(id);
+    if(e && document.activeElement!==e)e.value=v;
+  }
 
-const m=document.getElementById('minutes');
-const s=document.getElementById('seconds');
+  const m=document.getElementById('minutes');
+  const s=document.getElementById('seconds');
 
-if(m && document.activeElement!==m)m.value=Math.floor(state.seconds/60);
-if(s && document.activeElement!==s)s.value=state.seconds%60;
+  if(m&&document.activeElement!==m)m.value=Math.floor(state.seconds/60);
+  if(s&&document.activeElement!==s)s.value=state.seconds%60;
 
-const tb=document.getElementById('timerBtn');
-if(tb)tb.textContent=state.running?'Ⅱ Пауза':'▶ Старт';
+  const tb=document.getElementById('timerBtn');
+  if(tb)tb.textContent=state.running?'Ⅱ Пауза':'▶ Старт';
 }
 
 function persist(){
-if(!isAdmin || applyingRemote)return;
-clearTimeout(saveTimer);
-saveTimer=setTimeout(()=>{
-set(matchRef,{...state}).catch(e=>{
-document.getElementById('authStatus').textContent='Ошибка сохранения: '+e.message;
-});
-},120);
+  if(!isAdmin||applyingRemote)return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    set(matchRef,{...state}).catch(e=>{
+      document.getElementById('authStatus').textContent='Ошибка сохранения: '+e.message;
+    });
+  },120);
 }
 
 function update(){
-state.home=document.getElementById('homeName')?.value||state.home;
-state.away=document.getElementById('awayName')?.value||state.away;
-state.fh=+document.getElementById('fHome')?.value||0;
-state.fa=+document.getElementById('fAway')?.value||0;
-state.th=+document.getElementById('tHome')?.value||0;
-state.ta=+document.getElementById('tAway')?.value||0;
-render();
-persist();
+  state.home=document.getElementById('homeName')?.value||state.home;
+  state.away=document.getElementById('awayName')?.value||state.away;
+  state.fh=+document.getElementById('fHome')?.value||0;
+  state.fa=+document.getElementById('fAway')?.value||0;
+  state.th=+document.getElementById('tHome')?.value||0;
+  state.ta=+document.getElementById('tAway')?.value||0;
+  render();
+  persist();
 }
 
 function add(side,n){
-let k=side==='home'?'hs':'as';
-state[k]=Math.max(0,state[k]+n);
-render();
-persist();
+  let k=side==='home'?'hs':'as';
+  state[k]=Math.max(0,state[k]+n);
+  render();
+  persist();
 }
 
 function setClock(n){
-state.seconds=n;
-render();
-persist();
+  state.seconds=n;
+  render();
+  persist();
 }
 
 function period(n){
-state.period=Math.max(1,Math.min(4,state.period+n));
-render();
-persist();
+  state.period=Math.max(1,Math.min(4,state.period+n));
+  render();
+  persist();
 }
 
 function toggleTimer(){
-state.running=!state.running;
+  state.running=!state.running;
 
-if(state.running){
-tick=setInterval(()=>{
-if(state.seconds>0){
-state.seconds--;
-render();
-persist();
-}else{
-state.running=false;
-clearInterval(tick);
-render();
-persist();
-}
-},1000);
-}else{
-clearInterval(tick);
-render();
-persist();
-}
+  if(state.running){
+    tick=setInterval(()=>{
+      if(state.seconds>0){
+        state.seconds--;
+        render();
+        persist();
+      }else{
+        state.running=false;
+        clearInterval(tick);
+        render();
+        persist();
+      }
+    },1000);
+  }else{
+    clearInterval(tick);
+    render();
+    persist();
+  }
 }
 
 function resetMatch(){
-if(!confirm('Сбросить счёт и время?'))return;
-state.hs=0;
-state.as=0;
-state.seconds=600;
-state.period=1;
-state.running=false;
-clearInterval(tick);
-render();
-persist();
+  if(!confirm('Сбросить счёт и время?'))return;
+  state.hs=0;
+  state.as=0;
+  state.seconds=600;
+  state.period=1;
+  state.running=false;
+  clearInterval(tick);
+  render();
+  persist();
 }
 
 function showPage(id){
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.toggle('active',p.id===id);
-});
-document.querySelectorAll('.tab').forEach(t=>{
-t.classList.toggle('active',t.dataset.page===id);
-});
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.toggle('active',p.id===id);
+  });
+
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.classList.toggle('active',t.dataset.page===id);
+  });
 }
 
 function copyOverlay(){
-let u=location.href.split('?')[0]+'?overlay=1';
-navigator.clipboard?.writeText(u);
-alert('Адрес табло: '+u);
+  let u=location.href.split('?')[0]+'?overlay=1';
+  navigator.clipboard?.writeText(u);
+  alert('Адрес табло: '+u);
 }
 
 function setOperatorAccess(user){
-isAdmin=!!user;
-document.getElementById('authStatus').textContent=user
-?'Вход выполнен. Управление доступно.'
-:'Войди в аккаунт администратора, чтобы управлять матчем.';
-document.getElementById('loginBtn').style.display=user?'none':'inline-block';
-document.getElementById('logoutBtn').style.display=user?'inline-block':'none';
-document.querySelectorAll('#operatorControls input,#operatorControls button').forEach(e=>{
-e.disabled=!user;
-});
+  isAdmin=!!user;
+
+  document.getElementById('authStatus').textContent=user
+    ?'Вход выполнен. Управление доступно.'
+    :'Войди в аккаунт администратора, чтобы управлять матчем.';
+
+  document.getElementById('loginBtn').style.display=user?'none':'inline-block';
+  document.getElementById('logoutBtn').style.display=user?'inline-block':'none';
+
+  document.querySelectorAll('#operatorControls input,#operatorControls button').forEach(e=>{
+    e.disabled=!user;
+  });
 }
 
 Object.assign(window,{
-update,
-add,
-setClock,
-period,
-toggleTimer,
-resetMatch,
-showPage,
-copyOverlay
+  update,
+  add,
+  setClock,
+  period,
+  toggleTimer,
+  resetMatch,
+  showPage,
+  copyOverlay
 });
 
 document.querySelectorAll('.tab').forEach(t=>{
-t.addEventListener('click',()=>showPage(t.dataset.page));
+  t.addEventListener('click',()=>showPage(t.dataset.page));
 });
 
 document.getElementById('loginBtn').addEventListener('click',async()=>{
-const email=document.getElementById('loginEmail').value.trim();
-const password=document.getElementById('loginPassword').value;
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
 
-if(!email||!password){
-document.getElementById('authStatus').textContent='Введи электронную почту и пароль.';
-return;
-}
+  if(!email||!password){
+    document.getElementById('authStatus').textContent='Введи электронную почту и пароль.';
+    return;
+  }
 
-try{
-await signInWithEmailAndPassword(auth,email,password);
-}catch(e){
-document.getElementById('authStatus').textContent='Не удалось войти: '+e.message;
-}
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(e){
+    document.getElementById('authStatus').textContent='Не удалось войти: '+e.message;
+  }
 });
 
 document.getElementById('logoutBtn').addEventListener('click',()=>signOut(auth));
@@ -580,43 +559,46 @@ document.getElementById('logoutBtn').addEventListener('click',()=>signOut(auth))
 onAuthStateChanged(auth,user=>setOperatorAccess(user));
 
 onValue(matchRef,snap=>{
-const data=snap.val();
-if(!data)return;
-applyingRemote=true;
-Object.assign(state,data);
+  const data=snap.val();
+  if(!data)return;
 
-if(!isAdmin){
-state.running=false;
-clearInterval(tick);
-}
+  applyingRemote=true;
+  Object.assign(state,data);
 
-render();
-applyingRemote=false;
+  if(!isAdmin){
+    state.running=false;
+    clearInterval(tick);
+  }
+
+  render();
+  applyingRemote=false;
 });
 
 const params=new URLSearchParams(location.search);
 
 if(params.get('overlay')==='1'){
-document.body.classList.add('overlay-mode');
-document.getElementById('overlayPage').classList.add('active');
+  document.body.classList.add('overlay-mode');
+  document.getElementById('overlayPage').classList.add('active');
 }
 
 document.getElementById('minutes').addEventListener('change',()=>{
-state.seconds=Math.max(0,
-(+document.getElementById('minutes').value||0)*60+
-(+document.getElementById('seconds').value||0)
-);
-render();
-persist();
+  state.seconds=Math.max(
+    0,
+    (+document.getElementById('minutes').value||0)*60+
+    (+document.getElementById('seconds').value||0)
+  );
+  render();
+  persist();
 });
 
 document.getElementById('seconds').addEventListener('change',()=>{
-state.seconds=Math.max(0,
-(+document.getElementById('minutes').value||0)*60+
-Math.min(59,(+document.getElementById('seconds').value||0))
-);
-render();
-persist();
+  state.seconds=Math.max(
+    0,
+    (+document.getElementById('minutes').value||0)*60+
+    Math.min(59,(+document.getElementById('seconds').value||0))
+  );
+  render();
+  persist();
 });
 
 document.getElementById('homeName').addEventListener('input',update);
